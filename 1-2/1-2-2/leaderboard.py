@@ -53,7 +53,7 @@ class Leaderboard:
 
 
     # draw leaderboard and display a message to player
-    def draw_leaderboard(self, high_scorer, leader_names, leader_scores, turtle_object, player_score):
+    def draw_leaderboard(self, turtle_object, player_score):
         # clear the screen and move turtle object to (-200, 100) to start drawing the leaderboard
         font_setup = ("Arial", 20, "normal")
         turtle_object.clear()
@@ -63,8 +63,8 @@ class Leaderboard:
         turtle_object.down()
 
         # loop through the lists and use the same index to display the corresponding name and score, separated by a tab space '\t'
-        for index in range(len(leader_names)):
-            turtle_object.write(str(index + 1) + "\t" + leader_names[index] + "\t" + str(leader_scores[index]),
+        for index in range(len(self.leader_names)):
+            turtle_object.write(str(index + 1) + "\t" + self.leader_names[index] + "\t" + str(self.leader_scores[index]),
                                 font=font_setup)
             turtle_object.penup()
             turtle_object.goto(-160, int(turtle_object.ycor()) - 50)
@@ -76,19 +76,19 @@ class Leaderboard:
         turtle_object.pendown()
 
         # TODO 14: display message about player making/not making leaderboard
-        '''
-          turtle_object.write("Congratulations!\nYou made the leaderboard!", font=font_setup)
-          turtle_object.write("Sorry!\nYou didn't make the leaderboard.\nMaybe next time!", font=font_setup)
-        '''
+        if player_score in self.leader_scores:
+            turtle_object.write("Congratulations!\nYou made the leaderboard!", font=font_setup)
+        else:
+            turtle_object.write("Sorry!\nYou didn't make the leaderboard.\nMaybe next time!", font=font_setup)
 
         # move turtle to a new line
         turtle_object.penup()
         turtle_object.goto(-160, int(turtle_object.ycor()) - 50)
         turtle_object.pendown()
 
-        # TODO 15: Display a gold/silver/bronze message if player earned a gold/silver/or bronze medal; display nothing if no medal
-        '''
-          turtle_object.write("You earned a gold medal!", font=font_setup)
-          turtle_object.write("You earned a silver medal!", font=font_setup)
-          turtle_object.write("You earned a bronze medal!", font=font_setup)
-        '''
+        if self.leader_scores[0] == player_score:
+            turtle_object.write("You earned a gold medal!", font=font_setup)
+        if self.leader_scores[1] == player_score:
+            turtle_object.write("You earned a silver medal!", font=font_setup)
+        if self.leader_scores[2] == player_score:
+            turtle_object.write("You earned a bronze medal!", font=font_setup)

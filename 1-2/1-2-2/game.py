@@ -11,7 +11,7 @@ spot_size = 2
 spot_shape = "circle"
 score = 0
 font_setup = ("Arial",20, "normal")
-timer = 10
+timer = 3
 counter_interval = 1000
 timer_up = False
 
@@ -27,6 +27,8 @@ spot = trtl.Turtle()
 spot.shape(spot_shape)
 spot.shapesize(spot_size)
 spot.fillcolor(spot_color)
+
+leaderboard = trtl.Turtle()
 
 score_writer = trtl.Turtle()
 score_writer.hideturtle()
@@ -63,12 +65,13 @@ def spot_clicked(x, y):
         spot.hideturtle()
 
 def countdown():
-  global timer, timer_up, score, player_name, ldb
+  global timer, timer_up, score, player_name, ldb, leaderboard
   counter.clear()
   if timer <= 0:
     counter.write("Time's Up", font=font_setup)
     timer_up = True
     ldb.update_leaderboard(player_name, score)
+    ldb.draw_leaderboard(leaderboard, score)
   else:
     counter.write("Timer: " + str(timer), font=font_setup)
     timer -= 1
