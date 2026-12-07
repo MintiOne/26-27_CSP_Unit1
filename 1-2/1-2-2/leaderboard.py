@@ -41,8 +41,6 @@ class Leaderboard:
                     self.leader_scores.pop()
                 break
             index += 1
-
-        # TODO 12: store the latest leaderboard back in the file
         leaderboard_file = open(self.filename, "w")
         updated_file = ""
         for x in range(len(self.leader_names)):
@@ -51,10 +49,7 @@ class Leaderboard:
         leaderboard_file.write(updated_file)
         leaderboard_file.close()
 
-
-    # draw leaderboard and display a message to player
     def draw_leaderboard(self, turtle_object, player_score):
-        # clear the screen and move turtle object to (-200, 100) to start drawing the leaderboard
         font_setup = ("Arial", 20, "normal")
         turtle_object.clear()
         turtle_object.penup()
@@ -75,7 +70,6 @@ class Leaderboard:
         turtle_object.goto(-160, int(turtle_object.ycor()) - 50)
         turtle_object.pendown()
 
-        # TODO 14: display message about player making/not making leaderboard
         if player_score in self.leader_scores:
             turtle_object.write("Congratulations!\nYou made the leaderboard!", font=font_setup)
         else:
